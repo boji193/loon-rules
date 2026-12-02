@@ -1,0 +1,5 @@
+# Gemini - Jett 自己的规则
+# 默认走：AI，想换路就在 Loon 远程规则里改这一条的 policy，不用改域名
+DOMAIN-SUFFIX,gemini.google.com
+DOMAIN-SUFFIX,generativelanguage.googleapis.com
+DOMAIN-SUFFIX,ai.google.dev
