@@ -33,6 +33,7 @@ DOMAIN,geminiweb-pa.clients6.google.com
 DOMAIN,appsgenaiserver-pa.googleapis.com
 DOMAIN,ai.google.dev
 DOMAIN-SUFFIX,aistudio.google.com
+DOMAIN,oauthaccountmanager.googleapis.com
 
 # Muse / Meta AI
 DOMAIN-SUFFIX,muse.ai
