@@ -1,0 +1,24 @@
+#!name = YouTube 自动增强
+#!desc = 去广告、自动最高画质、Shorts与首页推荐过滤、原生简体字幕与独立翻译（ZenmoFeiShi QX版改Loon，未实测）
+#!author = TG@ZenMoFiShi / Loon适配 Muse
+#!system = ios
+
+[Rewrite]
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?&ctier=L(&.+?),ctier,(.+) 302 https://$1$2$3
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?|initplayback(?:\?|$))).+[?&]oad(?:=|&|$) reject-200
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads reject-200
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) reject-200
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext reject-200
+^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player\/ad_break(?:\?.*)?$ reject-200
+
+[Script]
+http-request ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event(?:\?.*)?$ script-path=https://raw.githubusercontent.com/boji193/loon-rules/refs/heads/main/loon-yt-auto-header.js,tag=YouTube请求头,timeout=10
+http-request ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(?:\?.*)?$ script-path=https://raw.githubusercontent.com/boji193/loon-rules/refs/heads/main/loon-yt-auto-request.js,tag=YouTube请求,requires-body=true,binary-body-mode=true,timeout=10
+http-request ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$ script-path=https://raw.githubusercontent.com/boji193/loon-rules/refs/heads/main/loon-yt-auto-request.js,tag=YouTube请求2,requires-body=true,binary-body-mode=true,timeout=10
+http-request ^https?:\/\/[\w-]+\.googlevideo\.com\/videoplayback(?:\?.*)?$ script-path=https://raw.githubusercontent.com/boji193/loon-rules/refs/heads/main/loon-yt-auto-request.js,tag=YouTube请求3,requires-body=true,binary-body-mode=true,timeout=10
+http-response ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|offline\/get_download_action|get_watch|config|log_event)(?:\?.*)?$ script-path=https://raw.githubusercontent.com/boji193/loon-rules/refs/heads/main/loon-yt-auto-response.js,tag=YouTube响应,requires-body=true,binary-body-mode=true,timeout=30
+http-response ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$ script-path=https://raw.githubusercontent.com/boji193/loon-rules/refs/heads/main/loon-yt-auto-response.js,tag=YouTube响应2,requires-body=true,binary-body-mode=true,timeout=30
+http-response ^https?:\/\/(?:(?:www|m)\.)?youtube\.com\/api\/timedtext\?(?:.*&)?ytqx_translate=zh-Hans(?:&|$) script-path=https://raw.githubusercontent.com/boji193/loon-rules/refs/heads/main/loon-yt-auto-response.js,tag=YouTube字幕,requires-body=true,binary-body-mode=true,timeout=30
+
+[MITM]
+hostname = *.googlevideo.com, www.youtube.com, m.youtube.com, s.youtube.com, youtubei.googleapis.com
