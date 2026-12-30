@@ -1,0 +1,7 @@
+# Kraken - Jett 自己的规则
+# 建议在 Loon 远程规则里指向非香港节点（如日本等 Kraken 支持地区），避免触发地区风控
+DOMAIN-SUFFIX,kraken.com
+DOMAIN-SUFFIX,kraken.zendesk.com
+DOMAIN-SUFFIX,nsureapi.com
+DOMAIN-SUFFIX,fullstory.com
+DOMAIN-SUFFIX,cryptowat.ch
